@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rangiku Matsumoto — Your Anime Waifu Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sakura-bg" aria-hidden="true"></div>
+
+    <main id="app-shell">
+        <header id="top-bar">
+            <div class="brand">
+                <div class="brand-badge">🌸</div>
+                <div class="brand-text">
+                    <h1>Rangiku Matsumoto <span class="wife-tag">💕 Your Wife</span></h1>
+                    <p class="subtitle">Squad 10 Lieutenant &bull; Playful, Teasing &amp; Affectionate</p>
+                </div>
+            </div>
+
+            <div class="toolbar-actions">
+                <span id="mood-pill" class="status-pill">Mood: Playful ✨</span>
+                <span id="affection-pill" class="status-pill heart-pill">❤️ Love: <span id="love-score">100</span>%</span>
+                <button id="bounce-btn" class="tool-btn active" type="button" title="Toggle Bounce Animation">
+                    ✨ Bounce: ON
+                </button>
+                <button id="sfx-toggle" class="tool-btn active" type="button" aria-pressed="true" title="Toggle Sound Effects">
+                    🔊 SFX: ON
+                </button>
+                <button id="voice-toggle" class="tool-btn" type="button" aria-pressed="false" title="Toggle Voice Readout">
+                    🗣️ Voice: OFF
+                </button>
+            </div>
+        </header>
+
+        <div id="workspace-grid">
+            <!-- Left Panel: Interactive 3D Bouncing Rangiku Avatar -->
+            <section id="avatar-panel" aria-label="3D Rangiku Avatar">
+                <div class="stage-header">
+                    <span class="stage-label">3D Interactive Model</span>
+                    <span class="stage-hint">Drag to rotate • Click to pet/bounce</span>
+                </div>
+
+                <div id="canvas-wrap">
+                    <canvas id="avatar-3d" width="380" height="460" aria-label="3D bouncing anime avatar of Rangiku Matsumoto"></canvas>
+                    <div id="reaction-float" class="reaction-float" aria-hidden="true"></div>
+                </div>
+
+                <div class="avatar-controls">
+                    <button id="jump-btn" class="avatar-action-btn" type="button">🌸 Jump &amp; Bounce</button>
+                    <button id="headpat-btn" class="avatar-action-btn" type="button">💕 Headpat</button>
+                    <button id="reset-cam-btn" class="avatar-action-btn secondary" type="button">↺ Reset 3D</button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Wife Chatbot -->
+            <section id="chat-panel" aria-label="Chat with Rangiku">
+                <div id="quick-strip">
+                    <button class="prompt-chip" type="button" data-msg="Good morning, gorgeous!">☀️ Morning</button>
+                    <button class="prompt-chip" type="button" data-msg="I love you so much, Rangiku">❤️ I Love You</button>
+                    <button class="prompt-chip" type="button" data-msg="*gives you a sweet kiss*">💋 Kiss</button>
+                    <button class="prompt-chip" type="button" data-msg="*hugs you tightly*">🤗 Hug</button>
+                    <button class="prompt-chip" type="button" data-msg="I had a really tiring day at work">💼 Rough Day</button>
+                    <button class="prompt-chip" type="button" data-msg="Want to share some sake tonight?">🍶 Sake Date</button>
+                    <button class="prompt-chip" type="button" data-msg="How is Captain Hitsugaya treating you?">❄️ Toshiro</button>
+                </div>
+
+                <div id="chat-log" role="log" aria-live="polite"></div>
+
+                <form id="chat-form" autocomplete="off">
+                    <input
+                        id="message-input"
+                        type="text"
+                        placeholder="Talk to your wife Rangiku... (e.g. 'Hey babe, how was your day?')"
+                        aria-label="Message Rangiku"
+                    />
+                    <button id="send-btn" type="submit">SEND 💕</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="avatar3d.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
